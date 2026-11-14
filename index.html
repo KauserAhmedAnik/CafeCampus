@@ -1,0 +1,699 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Cafe Campus - Your university cafeteria. Explore delicious meals, order online and skip the queue.">
+
+    <title>Café Campus | University Cafeteria</title>
+    <link rel="icon" type="image/png" href="assets\images\coffee-house.webp">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <script>
+    if (sessionStorage.getItem("seu_logged_in") !== "true") {
+        window.location.replace("login.html");
+    }
+    </script>
+
+</head>
+
+<body>
+
+    <!-- ================= NAVIGATION BAR ================= -->
+
+    <header class="header">
+
+        <nav class="navbar container">
+
+            <!-- Logo -->
+            <a href="index.html" class="logo">
+                <span class="logo-icon">
+                    <i class="fa-solid fa-mug-hot"></i>
+                </span>
+
+                <span>
+                    Café<span class="logo-highlight">Campus</span>
+                    <small>UNIVERSITY CAFETERIA</small>
+                </span>
+            </a>
+
+            <!-- Navigation Links -->
+            <ul class="nav-links" id="navLinks">
+
+                <li>
+                    <a href="index.html" class="active">Home</a>
+                </li>
+
+                <li>
+                    <a href="menu.html">Menu</a>
+                </li>
+
+                <li>
+                    <a href="#special">Today's Special</a>
+                </li>
+
+                <li>
+                    <a href="#about">About Us</a>
+                </li>
+
+                <li>
+                    <a href="#contact">Contact</a>
+                </li>
+
+            </ul>
+
+            <!-- Navigation Actions -->
+            <div class="nav-actions">
+
+                <a href="cart.html" class="cart-icon" aria-label="Shopping cart">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+
+                <a href="login.html" class="login-btn logout-btn">
+                    Logout <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+                <!-- Mobile Menu Button -->
+                <button class="menu-toggle" id="menuToggle"
+                    aria-label="Toggle navigation" aria-expanded="false">
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ================= HERO SECTION ================= -->
+
+    <main>
+
+        <section class="hero">
+
+            <div class="container hero-container">
+
+                <!-- Hero Text -->
+                <div class="hero-content">
+
+                    <span class="hero-tag">
+                        <i class="fa-solid fa-star"></i>
+                        YOUR CAMPUS, YOUR CAFÉ
+                    </span>
+
+                    <h1>
+                        Good Food.
+                        <br>
+                        <span>Great Campus</span>
+                        Life.
+                    </h1>
+
+                    <p>
+                        Your favorite campus meals are just a click away.
+                        Explore delicious food, order online and enjoy
+                        more time doing what matters.
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <a href="menu.html" class="btn btn-primary">
+                            Explore Menu
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                        <a href="#special" class="btn btn-secondary">
+                            Today's Special
+                        </a>
+
+                    </div>
+
+                    <!-- Hero Information -->
+                    <div class="hero-info">
+
+                        <div class="hero-info-item">
+                            <i class="fa-solid fa-clock"></i>
+
+                            <div>
+                                <strong>Fast Ordering</strong>
+                                <small>Skip the queue</small>
+                            </div>
+                        </div>
+
+                        <div class="hero-info-item">
+                            <i class="fa-solid fa-utensils"></i>
+
+                            <div>
+                                <strong>Fresh Food</strong>
+                                <small>Made with care</small>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Hero Image -->
+                <div class="hero-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=1000&auto=format&fit=crop&q=85"
+                        alt="Delicious freshly prepared food">
+
+                    <div class="hero-image-label">
+
+                        <span class="label-icon">
+                            <i class="fa-solid fa-heart"></i>
+                        </span>
+
+                        <div>
+                            <strong>Made Fresh Daily</strong>
+                            <small>Quality you can taste</small>
+                        </div>
+
+                    </div>
+
+                    <div class="hero-decoration"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= TODAY'S SPECIAL ================= -->
+
+        <section class="special-section section-padding" id="special">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="section-tag">HANDPICKED FOR YOU</span>
+
+                        <h2>Today's <span>Special</span></h2>
+
+                        <p>Something delicious is waiting for you today.</p>
+                    </div>
+
+                    <a href="menu.html" class="text-link">
+                        View All
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+
+                <div class="special-grid">
+
+                    <!-- Special Food 1 -->
+                    <article class="food-card">
+
+                        <div class="food-image">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700&auto=format&fit=crop&q=85"
+                                alt="Classic beef burger">
+
+                            <span class="food-badge">POPULAR</span>
+
+                            <button class="favorite-btn"
+                                aria-label="Add burger to favorites">
+
+                                <i class="fa-regular fa-heart"></i>
+
+                            </button>
+
+                        </div>
+
+                        <div class="food-details">
+
+                            <span class="food-category">FAST FOOD</span>
+
+                            <h3>Classic Beef Burger</h3>
+
+                            <p>Juicy beef patty with fresh vegetables and cheese.</p>
+
+                            <div class="food-bottom">
+
+                                <strong class="food-price">৳ 180</strong>
+
+                                <button class="add-cart-btn"
+                                    data-name="Classic Beef Burger"
+                                    data-price="180"
+                                    aria-label="Add Classic Beef Burger to cart">
+
+                                    <i class="fa-solid fa-plus"></i>
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- Special Food 2 -->
+                    <article class="food-card">
+
+                        <div class="food-image">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=700&auto=format&fit=crop&q=85"
+                                alt="Freshly baked pizza">
+
+                            <span class="food-badge">TODAY'S PICK</span>
+
+                            <button class="favorite-btn"
+                                aria-label="Add pizza to favorites">
+
+                                <i class="fa-regular fa-heart"></i>
+
+                            </button>
+
+                        </div>
+
+                        <div class="food-details">
+
+                            <span class="food-category">FAST FOOD</span>
+
+                            <h3>Chicken Pizza</h3>
+
+                            <p>Cheesy pizza topped with delicious chicken.</p>
+
+                            <div class="food-bottom">
+
+                                <strong class="food-price">৳ 250</strong>
+
+                                <button class="add-cart-btn"
+                                    data-name="Chicken Pizza"
+                                    data-price="250"
+                                    aria-label="Add Chicken Pizza to cart">
+
+                                    <i class="fa-solid fa-plus"></i>
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- Special Food 3 -->
+                    <article class="food-card">
+
+                        <div class="food-image">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=700&auto=format&fit=crop&q=85"
+                                alt="Freshly prepared cafeteria meal">
+
+                            <span class="food-badge">CHEF'S CHOICE</span>
+
+                            <button class="favorite-btn"
+                                aria-label="Add meal to favorites">
+
+                                <i class="fa-regular fa-heart"></i>
+
+                            </button>
+
+                        </div>
+
+                        <div class="food-details">
+
+                            <span class="food-category">MEALS</span>
+
+                            <h3>Special Lunch</h3>
+
+                            <p>A satisfying meal for your busy university day.</p>
+
+                            <div class="food-bottom">
+
+                                <strong class="food-price">৳ 150</strong>
+
+                                <button class="add-cart-btn"
+                                    data-name="Special Lunch"
+                                    data-price="150"
+                                    aria-label="Add Special Lunch to cart">
+
+                                    <i class="fa-solid fa-plus"></i>
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= FOOD CATEGORIES ================= -->
+
+        <section class="categories-section section-padding">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="section-tag">EXPLORE OUR MENU</span>
+
+                        <h2>What Are You <span>Craving?</span></h2>
+
+                        <p>Find your favorite food from our categories.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="category-grid">
+
+                    <a href="menu.html?category=fast-food"
+                        class="category-card">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=500&auto=format&fit=crop&q=85"
+                            alt="Fast food">
+
+                        <div class="category-overlay">
+                            <h3>Fast Food</h3>
+                            <span>Explore <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+
+                    </a>
+
+
+                    <a href="menu.html?category=meals"
+                        class="category-card">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&auto=format&fit=crop&q=85"
+                            alt="Rice and meal dishes">
+
+                        <div class="category-overlay">
+                            <h3>Meals</h3>
+                            <span>Explore <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+
+                    </a>
+
+
+                    <a href="menu.html?category=beverages"
+                        class="category-card">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500&auto=format&fit=crop&q=85"
+                            alt="Coffee and beverages">
+
+                        <div class="category-overlay">
+                            <h3>Beverages</h3>
+                            <span>Explore <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+
+                    </a>
+
+
+                    <a href="menu.html?category=desserts"
+                        class="category-card">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500&auto=format&fit=crop&q=85"
+                            alt="Chocolate dessert">
+
+                        <div class="category-overlay">
+                            <h3>Desserts</h3>
+                            <span>Explore <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= WHY CHOOSE US ================= -->
+
+        <section class="features-section section-padding" id="about">
+
+            <div class="container">
+
+                <div class="section-heading centered">
+
+                    <span class="section-tag">THE CAFÉ CAMPUS EXPERIENCE</span>
+
+                    <h2>More Than Just <span>Food</span></h2>
+
+                    <p>
+                        We make your campus dining experience easier,
+                        faster and more enjoyable.
+                    </p>
+
+                </div>
+
+
+                <div class="features-grid">
+
+                    <div class="feature-card">
+
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+
+                        <h3>Quick Ordering</h3>
+
+                        <p>
+                            Order your favorite meals online and
+                            avoid long cafeteria queues.
+                        </p>
+
+                    </div>
+
+
+                    <div class="feature-card">
+
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-leaf"></i>
+                        </div>
+
+                        <h3>Fresh & Delicious</h3>
+
+                        <p>
+                            Enjoy freshly prepared food made with
+                            care every single day.
+                        </p>
+
+                    </div>
+
+
+                    <div class="feature-card">
+
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+
+                        <h3>Save Your Time</h3>
+
+                        <p>
+                            Choose your pickup time and spend more
+                            time focusing on your campus life.
+                        </p>
+
+                    </div>
+
+
+                    <div class="feature-card">
+
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-wallet"></i>
+                        </div>
+
+                        <h3>Student Friendly</h3>
+
+                        <p>
+                            Affordable meals and convenient ordering
+                            designed for university students.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= CALL TO ACTION ================= -->
+
+        <section class="cta-section">
+
+            <div class="container cta-container">
+
+                <div>
+                    <span class="section-tag">YOUR NEXT MEAL IS WAITING</span>
+
+                    <h2>Hungry? Let's Make It Delicious.</h2>
+
+                    <p>
+                        Browse the menu, pick your favorites and
+                        order without waiting in line.
+                    </p>
+                </div>
+
+                <a href="menu.html" class="btn btn-cream">
+                    Order Now
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer" id="contact">
+
+        <div class="container footer-grid">
+
+            <div class="footer-about">
+
+                <a href="index.html" class="logo">
+                    <span class="logo-icon">
+                        <i class="fa-solid fa-mug-hot"></i>
+                    </span>
+
+                    <span>
+                        Café<span class="logo-highlight">Campus</span>
+                        <small>UNIVERSITY CAFETERIA</small>
+                    </span>
+                </a>
+
+                <p>
+                    Bringing delicious food and convenient
+                    ordering to your university life.
+                </p>
+
+                <div class="social-links">
+
+                    <a href="#" aria-label="Facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+
+                    <a href="#" aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+
+                    <a href="#" aria-label="Email">
+                        <i class="fa-solid fa-envelope"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Quick Links</h3>
+
+                <a href="index.html">Home</a>
+                <a href="menu.html">Food Menu</a>
+                <a href="#special">Today's Special</a>
+                <a href="#about">About Us</a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Customer Support</h3>
+
+                <a href="login.html">My Account</a>
+                <a href="orders.html">My Orders</a>
+                <a href="cart.html">Shopping Cart</a>
+                <a href="#contact">Contact Us</a>
+
+            </div>
+
+
+            <div class="footer-contact">
+
+                <h3>Visit Our Café</h3>
+
+                <p>
+                    <i class="fa-solid fa-location-dot"></i>
+                     Southeast University Campus,Bangladesh
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-clock"></i>
+                    Saturday – Thursday
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-envelope"></i>
+                    info@cafecampus.com
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="container footer-bottom">
+
+            <p>
+                © <span id="currentYear"></span> Café Campus.
+                All Rights Reserved.
+            </p>
+
+            <p>Made by Team_Nexus for campus life.</p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- Main JavaScript -->
+    <script src="js/main.js"></script>
+
+</body>
+
+</html>
