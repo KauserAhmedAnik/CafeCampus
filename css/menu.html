@@ -1,0 +1,826 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Food Menu | Café Campus</title>
+    <link rel="icon" type="image/png" href="assets\images\coffee-house.webp">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Basic frontend access restriction -->
+    <script>
+        const cafeCampusLoggedIn = sessionStorage.getItem("cafeCampusLoggedIn") === "true";
+        const cafeCampusRole = sessionStorage.getItem("cafeCampusRole");
+
+        if (!cafeCampusLoggedIn || cafeCampusRole !== "customer") {
+            const rolePage = cafeCampusRole === "staff"
+                ? "staff-dashboard.html"
+                : cafeCampusRole === "cook"
+                    ? "cook-dashboard.html"
+                    : "login.html";
+
+            window.location.replace(cafeCampusLoggedIn ? rolePage : "login.html");
+        }
+    </script>
+
+    <style>
+        /* MENU PAGE */
+
+        .menu-page {
+            background: #FFF8EF;
+            min-height: 100vh;
+        }
+
+        .menu-hero {
+            background: linear-gradient(120deg, #2B1A12, #65402C);
+            color: #FFF8EF;
+            text-align: center;
+            padding: 75px 20px;
+        }
+
+        .menu-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .menu-hero p {
+            color: #E9D8C3;
+            font-size: 16px;
+        }
+
+        .menu-container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 55px 25px;
+        }
+
+        .menu-intro {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .menu-intro h2 {
+            color: #35251D;
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .menu-intro p {
+            color: #8B796C;
+        }
+
+        .category-navigation {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 55px;
+        }
+
+        .category-navigation a {
+            text-decoration: none;
+            color: #65402C;
+            background: #F5EBDD;
+            border: 1px solid #E9D8C3;
+            padding: 11px 22px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .category-navigation a:hover {
+            background: #65402C;
+            color: white;
+        }
+
+        .menu-category {
+            margin-bottom: 65px;
+            scroll-margin-top: 30px;
+        }
+
+        .menu-category h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: #35251D;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #E9D8C3;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .menu-card {
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(43, 26, 18, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(43, 26, 18, 0.14);
+        }
+
+        .menu-card-image {
+            position: relative;
+            height: 210px;
+            overflow: hidden;
+        }
+
+        .menu-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+
+        .menu-card:hover .menu-card-image img {
+            transform: scale(1.06);
+        }
+
+        .favorite-btn {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 38px;
+            height: 38px;
+            border: none;
+            border-radius: 50%;
+            background: white;
+            color: #65402C;
+            cursor: pointer;
+            font-size: 17px;
+        }
+
+        .favorite-btn.active {
+            color: #D94A4A;
+        }
+
+        .menu-card-content {
+            padding: 20px;
+        }
+
+        .menu-card-content h3 {
+            color: #35251D;
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+
+        .menu-card-content p {
+            color: #8B796C;
+            font-size: 14px;
+            line-height: 1.6;
+            min-height: 44px;
+            margin-bottom: 16px;
+        }
+
+        .menu-card-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .menu-price {
+            color: #65402C;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .add-cart-btn {
+            border: none;
+            background: #65402C;
+            color: white;
+            padding: 10px 14px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .add-cart-btn:hover {
+            background: #B7794D;
+        }
+
+        .menu-note {
+            background: #F5EBDD;
+            color: #65402C;
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .menu-hero h1 {
+                font-size: 32px;
+            }
+
+            .menu-container {
+                padding: 40px 15px;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .menu-category h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body class="menu-page">
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container navbar">
+
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-mug-hot"></i>
+                Café Campus
+            </a>
+
+            <nav>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html" class="active">Menu</a></li>
+                    <li><a href="index.html#special">Today's Special</a></li>
+                    <li><a href="index.html#about">About Us</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="cart.html" class="cart-link">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span id="cartCount">0</span>
+                </a>
+
+                <a href="login.html" class="login-btn logout-btn">Logout</a>
+
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- MENU HERO -->
+    <section class="menu-hero">
+        <h1>Explore Our Menu</h1>
+        <p>Fresh food, delicious flavors, and student-friendly prices.</p>
+    </section>
+
+
+    <!-- MENU CONTENT -->
+    <main class="menu-container">
+
+        <div class="menu-intro">
+            <h2>Find Your Favorite Food</h2>
+            <p>Choose from our selection of freshly prepared campus meals.</p>
+        </div>
+
+
+        <!-- CATEGORY NAVIGATION -->
+        <div class="category-navigation">
+            <a href="#fast-food">Fast Food</a>
+            <a href="#meals">Meals</a>
+            <a href="#beverages">Beverages</a>
+            <a href="#desserts">Desserts</a>
+        </div>
+
+
+        <!-- FAST FOOD -->
+        <section class="menu-category" id="fast-food">
+
+            <h2><i class="fa-solid fa-burger"></i> Fast Food</h2>
+
+            <div class="menu-grid">
+
+                <article class="menu-card">
+                    <div class="menu-card-image">
+                        <img src="assets\images\menu\delicious-double-cheeseburger-with-melted-cheese_84443-86133.webp" alt="Classic beef burger">
+
+                        <button class="favorite-btn" data-name="Classic Beef Burger" aria-label="Add Classic Beef Burger to favorites">
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+                    </div>
+
+                    <div class="menu-card-content">
+                        <h3>Classic Beef Burger</h3>
+                        <p>Juicy beef patty with fresh lettuce, cheese, and special sauce.</p>
+
+                        <div class="menu-card-bottom">
+                            <span class="menu-price">৳180</span>
+                            <button class="add-cart-btn" data-name="Classic Beef Burger" data-price="180">
+                                <i class="fa-solid fa-cart-plus"></i> Add
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+
+                <article class="menu-card">
+                    <div class="menu-card-image">
+                        <img src="assets\images\menu\chicken-pizza.webp" alt="Chicken pizza">
+
+                        <button class="favorite-btn" data-name="Chicken Pizza" aria-label="Add Chicken Pizza to favorites">
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+                    </div>
+
+                    <div class="menu-card-content">
+                        <h3>Chicken Pizza</h3>
+                        <p>Delicious pizza topped with chicken, cheese, and fresh vegetables.</p>
+
+                        <div class="menu-card-bottom">
+                            <span class="menu-price">৳250</span>
+                            <button class="add-cart-btn" data-name="Chicken Pizza" data-price="250">
+                                <i class="fa-solid fa-cart-plus"></i> Add
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+
+                <article class="menu-card">
+                    <div class="menu-card-image">
+                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=700" alt="Chicken sandwich">
+
+                        <button class="favorite-btn" data-name="Chicken Sandwich" aria-label="Add Chicken Sandwich to favorites">
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+                    </div>
+
+                    <div class="menu-card-content">
+                        <h3>Chicken Sandwich</h3>
+                        <p>Grilled chicken sandwich with fresh vegetables and creamy dressing.</p>
+
+                        <div class="menu-card-bottom">
+                            <span class="menu-price">৳120</span>
+                            <button class="add-cart-btn" data-name="Chicken Sandwich" data-price="120">
+                                <i class="fa-solid fa-cart-plus"></i> Add
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+               <!-- Sausage -->
+              <article class="menu-card">
+                    <div class="menu-card-image">
+                       <img src="assets\images\menu\grilled-sausages.webp" alt="Sausage">
+
+                       <button class="favorite-btn" data-name="Sausage" aria-label="Add Sausage to favorites">
+                          <i class="fa-regular fa-heart"></i>
+                       </button>
+                    </div>
+
+                    <div class="menu-card-content">
+                      <h3>Sausage</h3>
+                      <p>Delicious grilled sausage, perfect for a quick campus snack.</p>
+
+                    <div class="menu-card-bottom">
+                       <span class="menu-price">৳60</span>
+                       <button class="add-cart-btn" data-name="Sausage" data-price="60">
+                           <i class="fa-solid fa-cart-plus"></i> Add
+                       </button>
+                   </div>
+                 </div>
+             </article>
+
+
+                <!-- Chicken Roll -->
+                <article class="menu-card">
+                   <div class="menu-card-image">
+                       <img src="assets\images\menu\chicken-rolls.webp" alt="Chicken roll">
+
+                       <button class="favorite-btn" data-name="Chicken Roll" aria-label="Add Chicken Roll to favorites">
+                           <i class="fa-regular fa-heart"></i>
+                       </button>
+                   </div>
+
+                   <div class="menu-card-content">
+                      <h3>Chicken Roll</h3>
+                      <p>Spicy chicken wrapped in a soft paratha with fresh vegetables.</p>
+
+                    <div class="menu-card-bottom">
+                       <span class="menu-price">৳80</span>
+                       <button class="add-cart-btn" data-name="Chicken Roll" data-price="80">
+                           <i class="fa-solid fa-cart-plus"></i> Add
+                      </button>
+                    </div>
+                    </div>
+               </article>
+
+
+                <!-- Samosa -->
+              <article class="menu-card">
+                   <div class="menu-card-image">
+                       <img src="assets\images\menu\samosa.webp" alt="Samosa">
+
+                       <button class="favorite-btn" data-name="Samosa" aria-label="Add Samosa to favorites">
+                          <i class="fa-regular fa-heart"></i>
+                        </button>
+                    </div>
+
+                   <div class="menu-card-content">
+                      <h3>Samosa</h3>
+                      <p>Crispy golden pastry filled with a delicious spiced filling.</p>
+
+                   <div class="menu-card-bottom">
+                      <span class="menu-price">৳20</span>
+                      <button class="add-cart-btn" data-name="Samosa" data-price="20">
+                           <i class="fa-solid fa-cart-plus"></i> Add
+                      </button>
+                   </div>
+                   </div>
+               </article>
+
+
+            </div>
+        </section>
+
+
+        <!-- MEALS -->
+        <section class="menu-category" id="meals">
+
+            <h2><i class="fa-solid fa-bowl-food"></i> Meals</h2>
+
+            <div class="menu-grid">
+
+                <article class="menu-card">
+                    <div class="menu-card-image">
+                        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=700" alt="Special lunch meal">
+
+                        <button class="favorite-btn" data-name="Special Lunch" aria-label="Add Special Lunch to favorites">
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+                    </div>
+
+                    <div class="menu-card-content">
+                        <h3>Special Lunch</h3>
+                        <p>A satisfying campus lunch prepared with fresh ingredients.</p>
+
+                        <div class="menu-card-bottom">
+                            <span class="menu-price">৳150</span>
+                            <button class="add-cart-btn" data-name="Special Lunch" data-price="150">
+                                <i class="fa-solid fa-cart-plus"></i> Add
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+
+                <article class="menu-card">
+                    <div class="menu-card-image">
+                        <img src="assets\images\menu\chicken-fried-rice.webp" alt="Chicken fried rice">
+
+                        <button class="favorite-btn" data-name="Chicken Fried Rice" aria-label="Add Chicken Fried Rice to favorites">
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+                    </div>
+
+                    <div class="menu-card-content">
+                        <h3>Chicken Fried Rice</h3>
+                        <p>Flavorful fried rice served with chicken and vegetables.</p>
+
+                        <div class="menu-card-bottom">
+                            <span class="menu-price">৳160</span>
+                            <button class="add-cart-btn" data-name="Chicken Fried Rice" data-price="160">
+                                <i class="fa-solid fa-cart-plus"></i> Add
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+
+                <article class="menu-card">
+                    <div class="menu-card-image">
+                        <img src="assets\images\menu\chicken noodles.jpg" alt="Chicken noodles">
+
+                        <button class="favorite-btn" data-name="Chicken Noodles" aria-label="Add Chicken Noodles to favorites">
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+                    </div>
+
+                    <div class="menu-card-content">
+                        <h3>Chicken Noodles</h3>
+                        <p>Hot noodles mixed with chicken, vegetables, and special seasoning.</p>
+
+                        <div class="menu-card-bottom">
+                            <span class="menu-price">৳130</span>
+                            <button class="add-cart-btn" data-name="Chicken Noodles" data-price="130">
+                                <i class="fa-solid fa-cart-plus"></i> Add
+                            </button>
+                        </div>
+                    </div>
+                </article>
+                
+                    <!-- Chicken Khichuri -->
+               <article class="menu-card">
+                   <div class="menu-card-image">
+                       <img src="assets\images\menu\chicken khichuri.webp" alt="Chicken khichuri">
+
+                        <button class="favorite-btn" data-name="Chicken Khichuri" aria-label="Add Chicken Khichuri to favorites">
+                           <i class="fa-regular fa-heart"></i>
+                       </button>
+                   </div>
+
+                   <div class="menu-card-content">
+                       <h3>Chicken Khichuri</h3>
+                       <p>Traditional Bengali khichuri served with flavorful chicken.</p>
+
+                   <div class="menu-card-bottom">
+                       <span class="menu-price">৳150</span>
+                       <button class="add-cart-btn" data-name="Chicken Khichuri" data-price="150">
+                            <i class="fa-solid fa-cart-plus"></i> Add
+                       </button>
+                   </div>
+                  </div>
+               </article>
+
+
+                <!-- Egg Khichuri -->
+               <article class="menu-card">
+                   <div class="menu-card-image">
+                       <img src="assets\images\menu\indian-food-with-eggs-and-rice-photo.jpg" alt="Egg khichuri">
+
+                       <button class="favorite-btn" data-name="Egg Khichuri" aria-label="Add Egg Khichuri to favorites">
+                           <i class="fa-regular fa-heart"></i>
+                       </button>
+                    </div>
+
+                    <div class="menu-card-content">
+                      <h3>Egg Khichuri</h3>
+                      <p>Comforting Bengali-style khichuri served with a delicious egg.</p>
+
+                    <div class="menu-card-bottom">
+                      <span class="menu-price">৳100</span>
+                      <button class="add-cart-btn" data-name="Egg Khichuri" data-price="100">
+                           <i class="fa-solid fa-cart-plus"></i> Add
+                      </button>
+                  </div>
+                   </div>
+               </article>
+
+
+                <!-- Chicken Curry with Rice -->
+              <article class="menu-card">
+                  <div class="menu-card-image">
+                      <img src="assets\images\menu\Coconut-Chicken-Curry-7.jpg" alt="Chicken curry with rice">
+
+                      <button class="favorite-btn" data-name="Chicken Curry with Rice" aria-label="Add Chicken Curry with Rice to favorites">
+                         <i class="fa-regular fa-heart"></i>
+                     </button>
+                  </div>
+
+                  <div class="menu-card-content">
+                      <h3>Chicken Curry with Rice</h3>
+                      <p>Steamed rice served with delicious homemade-style chicken curry.</p>
+
+                   <div class="menu-card-bottom">
+                        <span class="menu-price">৳140</span>
+                        <button class="add-cart-btn" data-name="Chicken Curry with Rice" data-price="140">
+                           <i class="fa-solid fa-cart-plus"></i> Add
+                       </button>
+                    </div>
+                 </div>
+                </article>
+
+
+                <!-- Biriyani -->
+                <article class="menu-card">
+                  <div class="menu-card-image">
+                      <img src="assets\images\menu\biriyani.webp" alt="Biriyani">
+
+                      <button class="favorite-btn" data-name="Biriyani" aria-label="Add Biriyani to favorites">
+                         <i class="fa-regular fa-heart"></i>
+                      </button>
+                  </div>
+
+                  <div class="menu-card-content">
+                      <h3>Biriyani</h3>
+                       <p>Fragrant spiced rice prepared with delicious biriyani flavors.</p>
+
+                   <div class="menu-card-bottom">
+                      <span class="menu-price">৳180</span>
+                      <button class="add-cart-btn" data-name="Biriyani" data-price="180">
+                           <i class="fa-solid fa-cart-plus"></i> Add
+                      </button>
+                  </div>
+                 </div>
+                </article>
+
+
+            </div>
+        </section>
+
+
+        <!-- BEVERAGES -->
+        <section class="menu-category" id="beverages">
+
+            <h2><i class="fa-solid fa-mug-hot"></i> Beverages</h2>
+
+            <div class="menu-grid">
+
+                <article class="menu-card">
+                    <div class="menu-card-image">
+                        <img src="assets\images\menu\coffe.webp" alt="Hot coffee">
+
+                        <button class="favorite-btn" data-name="Hot Coffee" aria-label="Add Hot Coffee to favorites">
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+                    </div>
+
+                    <div class="menu-card-content">
+                        <h3>Hot Coffee</h3>
+                        <p>Freshly brewed coffee with a rich aroma and smooth taste.</p>
+
+                        <div class="menu-card-bottom">
+                            <span class="menu-price">৳80</span>
+                            <button class="add-cart-btn" data-name="Hot Coffee" data-price="80">
+                                <i class="fa-solid fa-cart-plus"></i> Add
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+
+                <article class="menu-card">
+                    <div class="menu-card-image">
+                        <img src="assets\images\menu\iced tea.webp" alt="Iced tea">
+
+                        <button class="favorite-btn" data-name="Iced Tea" aria-label="Add Iced Tea to favorites">
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+                    </div>
+
+                    <div class="menu-card-content">
+                        <h3>Iced Tea</h3>
+                        <p>Refreshing chilled tea served with a light citrus flavor.</p>
+
+                        <div class="menu-card-bottom">
+                            <span class="menu-price">৳60</span>
+                            <button class="add-cart-btn" data-name="Iced Tea" data-price="60">
+                                <i class="fa-solid fa-cart-plus"></i> Add
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+
+                <article class="menu-card">
+                    <div class="menu-card-image">
+                        <img src="assets\images\menu\mixed-fruits-berries-greens.webp" alt="Fresh fruit juice">
+
+                        <button class="favorite-btn" data-name="Fresh Juice" aria-label="Add Fresh Juice to favorites">
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+                    </div>
+
+                    <div class="menu-card-content">
+                        <h3>Fresh Juice</h3>
+                        <p>Freshly prepared fruit juice for a refreshing break.</p>
+
+                        <div class="menu-card-bottom">
+                            <span class="menu-price">৳90</span>
+                            <button class="add-cart-btn" data-name="Fresh Juice" data-price="90">
+                                <i class="fa-solid fa-cart-plus"></i> Add
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+
+        <!-- DESSERTS -->
+        <section class="menu-category" id="desserts">
+
+            <h2><i class="fa-solid fa-ice-cream"></i> Desserts</h2>
+
+            <div class="menu-grid">
+
+                <article class="menu-card">
+                    <div class="menu-card-image">
+                        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=700" alt="Chocolate cake">
+
+                        <button class="favorite-btn" data-name="Chocolate Cake" aria-label="Add Chocolate Cake to favorites">
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+                    </div>
+
+                    <div class="menu-card-content">
+                        <h3>Chocolate Cake</h3>
+                        <p>Soft chocolate cake with a rich chocolate topping.</p>
+
+                        <div class="menu-card-bottom">
+                            <span class="menu-price">৳100</span>
+                            <button class="add-cart-btn" data-name="Chocolate Cake" data-price="100">
+                                <i class="fa-solid fa-cart-plus"></i> Add
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+
+                <article class="menu-card">
+                    <div class="menu-card-image">
+                        <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=700" alt="Ice cream">
+
+                        <button class="favorite-btn" data-name="Ice Cream" aria-label="Add Ice Cream to favorites">
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+                    </div>
+
+                    <div class="menu-card-content">
+                        <h3>Ice Cream</h3>
+                        <p>Creamy and delicious ice cream served chilled.</p>
+
+                        <div class="menu-card-bottom">
+                            <span class="menu-price">৳70</span>
+                            <button class="add-cart-btn" data-name="Ice Cream" data-price="70">
+                                <i class="fa-solid fa-cart-plus"></i> Add
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+
+                <article class="menu-card">
+                    <div class="menu-card-image">
+                        <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=700" alt="Fruit dessert">
+
+                        <button class="favorite-btn" data-name="Fruit Dessert" aria-label="Add Fruit Dessert to favorites">
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+                    </div>
+
+                    <div class="menu-card-content">
+                        <h3>Fruit Dessert</h3>
+                        <p>A light and refreshing dessert with fresh seasonal fruits.</p>
+
+                        <div class="menu-card-bottom">
+                            <span class="menu-price">৳90</span>
+                            <button class="add-cart-btn" data-name="Fruit Dessert" data-price="90">
+                                <i class="fa-solid fa-cart-plus"></i> Add
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+
+        <div class="menu-note">
+            <i class="fa-solid fa-circle-info"></i>
+            Menu prices are displayed in Bangladeshi Taka (৳).
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; <span id="currentYear"></span> Café Campus. All Rights Reserved.</p>
+            <p>Made for SEU Students.</p>
+        </div>
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="js/main.js"></script>
+
+</body>
+</html>

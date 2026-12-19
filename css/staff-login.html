@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Staff Login | Café Campus</title>
+    <link rel="icon" type="image/png" href="assets\images\coffee-house.webp">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/login.css">
+
+    
+
+</head>
+
+<body>
+
+    <main class="login-page role-staff">
+
+        <!-- LEFT SIDE: BRANDING -->
+
+        <section class="login-visual">
+
+            <div class="login-visual-content">
+
+                <a href="login.html" class="logo">
+
+                    <span class="logo-icon">
+                        <i class="fa-solid fa-mug-hot"></i>
+                    </span>
+
+                    <span>
+                        Café<span class="logo-highlight">Campus</span>
+                        <small>UNIVERSITY CAFETERIA</small>
+                    </span>
+
+                </a>
+
+                <span class="university-label"><i class="fa-solid fa-clipboard-list"></i>CAFETERIA STAFF PORTAL</span>
+
+                <h1>Serve Better.<br>Work Smarter.<br><span>Keep Campus Moving.</span></h1>
+
+                <p>Access the staff portal to coordinate cafeteria orders and support a smooth service experience for students.</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT SIDE: LOGIN FORM -->
+
+        <section class="login-form-section">
+
+            <div class="login-box">
+
+                <!-- Mobile Logo -->
+
+                <a href="login.html" class="logo mobile-logo">
+
+                    <span class="logo-icon">
+                        <i class="fa-solid fa-mug-hot"></i>
+                    </span>
+
+                    <span>
+                        Café<span class="logo-highlight">Campus</span>
+                        <small>UNIVERSITY CAFETERIA</small>
+                    </span>
+
+                </a>
+
+
+                <!-- Heading -->
+
+                <div class="login-heading">
+
+                    <span class="section-tag">
+                        STAFF ACCESS
+                    </span>
+
+                    <h2>Welcome, Staff!</h2>
+
+                    <p>Sign in with your assigned cafeteria staff account to continue to the staff workspace.</p>
+
+                </div>
+
+
+                <!-- Login Form -->
+
+                <form class="login-form" id="loginForm" data-role="staff" data-redirect="staff-dashboard.html">
+
+                    <div class="form-group">
+
+                        <label for="loginIdentity">
+                            Staff Email Address
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-envelope"></i>
+
+                            <input
+                                type="email"
+                                id="loginIdentity"
+                                name="email"
+                                placeholder="staff@cafecampus.com"
+                                autocomplete="username"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-lock"></i>
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                id="passwordToggle"
+                                aria-label="Show password"
+                            >
+
+                                <i class="fa-regular fa-eye"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="login-options">
+
+                        <label class="remember-me">
+
+                            <input type="checkbox" id="rememberMe">
+
+                            Remember me
+
+                        </label>
+
+                        <a href="#" class="forgot-password">
+                            Forgot password?
+                        </a>
+
+                    </div>
+
+
+                    <!-- Error / Success Message -->
+
+                    <div
+                        class="login-message"
+                        id="loginMessage"
+                        role="alert"
+                        aria-live="polite"
+                    ></div>
+
+
+                    <!-- Submit -->
+
+                    <button type="submit" class="login-submit">
+
+                        Sign In
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </button>
+
+                </form>
+
+
+                <!-- University Notice -->
+
+                <div class="university-notice">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <p><strong>Authorized staff only.</strong> Use the email address and password assigned to your cafeteria staff account.</p>
+                </div>
+
+
+                <a href="login.html" class="back-home">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Choose another login role
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Shared JavaScript -->
+
+    <script src="js/main.js"></script>
+
+</body>
+
+</html>

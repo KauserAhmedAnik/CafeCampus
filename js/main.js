@@ -5,67 +5,95 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    // 1. LOGIN AND ACCESS CONTROL
+    // 1. ROLE-BASED LOGIN AND ACCESS CONTROL
 
     const loginForm = document.getElementById("loginForm");
     const loginMessage = document.getElementById("loginMessage");
 
-    const isLoginPage = window.location.pathname.endsWith("login.html");
+    const roleDestinations = {
+        customer: "index.html",
+        staff: "staff-dashboard.html",
+        cook: "cook-dashboard.html"
+    };
 
-    // Redirect an already logged-in user away from login page
-    if (isLoginPage && sessionStorage.getItem("seu_logged_in") === "true") {
-        window.location.replace("index.html");
+    const isLoggedIn = sessionStorage.getItem("cafeCampusLoggedIn") === "true";
+    const activeRole = sessionStorage.getItem("cafeCampusRole");
+    const currentPage = window.location.pathname.split("/").pop() || "index.html";
+
+    // If a user is already signed in, send them to their own workspace.
+    if (isLoggedIn && roleDestinations[activeRole]) {
+        const isRoleLoginPage = ["customer-login.html", "staff-login.html", "cook-login.html"].includes(currentPage);
+        if (currentPage === "login.html" || isRoleLoginPage) {
+            window.location.replace(roleDestinations[activeRole]);
+        }
     }
 
-    // Handle login form submission
+    // Handle customer, staff, and cook login forms.
     if (loginForm) {
+        function showLoginMessage(message, status) {
+            loginMessage.textContent = message;
+            loginMessage.classList.remove("error", "success");
+            loginMessage.classList.add(status);
+            loginMessage.style.display = "block";
+        }
 
         loginForm.addEventListener("submit", function (event) {
-
             event.preventDefault();
 
-            const emailInput = document.getElementById("universityEmail");
+            const identityInput = document.getElementById("loginIdentity");
             const passwordInput = document.getElementById("password");
+            const role = loginForm.dataset.role;
+            const redirectPage = loginForm.dataset.redirect || roleDestinations[role];
 
-            const email = emailInput.value.trim().toLowerCase();
+            const identity = identityInput.value.trim().toLowerCase();
             const password = passwordInput.value;
 
-            // Validate university email
-            const emailPattern = /^[^\s@]+@seu\.edu\.bd$/;
-
-            if (!emailPattern.test(email)) {
-                loginMessage.textContent =
-                    "Please enter your official SEU university email address.";
-
-                loginMessage.style.color = "#dc3545";
+            if (!identity) {
+                showLoginMessage("Please enter your email address.", "error");
                 return;
             }
 
-            // Validate password
+            // Customers must use an SEU email. Staff and cooks use their assigned work email.
+            const emailPattern = role === "customer"
+                ? /^[^\s@]+@seu\.edu\.bd$/
+                : /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!emailPattern.test(identity)) {
+                const message = role === "customer"
+                    ? "Please use your official @seu.edu.bd university email."
+                    : "Please enter a valid work email address.";
+                showLoginMessage(message, "error");
+                return;
+            }
+
             if (password.trim() === "") {
-                loginMessage.textContent = "Please enter your password.";
-
-                loginMessage.style.color = "#dc3545";
+                showLoginMessage("Please enter your password.", "error");
                 return;
             }
 
-            // DEMO LOGIN ONLY
-            // This does not verify a real student account or password.
+            // DEMO LOGIN ONLY:
+            // This frontend prototype checks the email format and non-empty password.
+            // It does not verify a real student or employee account.
+            sessionStorage.setItem("cafeCampusLoggedIn", "true");
+            sessionStorage.setItem("cafeCampusRole", role);
 
-            sessionStorage.setItem("seu_logged_in", "true");
+            // Keep the previous customer flag for compatibility with older page code.
+            if (role === "customer") {
+                sessionStorage.setItem("seu_logged_in", "true");
+            } else {
+                sessionStorage.removeItem("seu_logged_in");
+            }
 
-            loginMessage.textContent = "Login successful! Redirecting...";
-            loginMessage.style.color = "#198754";
+            showLoginMessage("Login successful! Opening your workspace...", "success");
 
             setTimeout(function () {
-                window.location.href = "index.html";
+                window.location.href = redirectPage;
             }, 700);
-
         });
     }
 
 
-    // 2. PASSWORD VISIBILITY TOGGLE
+        // 2. PASSWORD VISIBILITY TOGGLE
 
     const passwordToggle = document.getElementById("passwordToggle");
     const passwordInput = document.getElementById("password");
@@ -269,10 +297,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
             event.preventDefault();
 
-            // Clear the login session
+            // Clear the active role and login session
+            sessionStorage.removeItem("cafeCampusLoggedIn");
+            sessionStorage.removeItem("cafeCampusRole");
             sessionStorage.removeItem("seu_logged_in");
 
-            // Return to login page
+            // Return to the role selection page
             window.location.replace("login.html");
 
         });

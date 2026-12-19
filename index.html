@@ -26,9 +26,18 @@
     <!-- Main CSS -->
     <link rel="stylesheet" href="css/style.css">
     <script>
-    if (sessionStorage.getItem("seu_logged_in") !== "true") {
-        window.location.replace("login.html");
-    }
+        const cafeCampusLoggedIn = sessionStorage.getItem("cafeCampusLoggedIn") === "true";
+        const cafeCampusRole = sessionStorage.getItem("cafeCampusRole");
+
+        if (!cafeCampusLoggedIn || cafeCampusRole !== "customer") {
+            const rolePage = cafeCampusRole === "staff"
+                ? "staff-dashboard.html"
+                : cafeCampusRole === "cook"
+                    ? "cook-dashboard.html"
+                    : "login.html";
+
+            window.location.replace(cafeCampusLoggedIn ? rolePage : "login.html");
+        }
     </script>
 
 </head>

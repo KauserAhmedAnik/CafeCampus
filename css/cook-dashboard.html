@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cook Dashboard | Café Campus</title>
+    <link rel="icon" type="image/webp" href="assets/images/coffee-house.webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body { min-height: 100vh; background: #FFF8EF; }
+        .role-dashboard { max-width: 1100px; margin: 0 auto; padding: 70px 24px; }
+        .dashboard-welcome { background: linear-gradient(120deg, #2B1A12, #65402C); color: #FFF8EF; padding: 42px; border-radius: 16px; }
+        .dashboard-welcome .dashboard-tag { display: inline-block; color: #E9D8C3; font-size: 11px; font-weight: 700; letter-spacing: 1.4px; margin-bottom: 12px; }
+        .dashboard-welcome h1 { font-family: 'Playfair Display', serif; font-size: clamp(30px, 4vw, 44px); margin-bottom: 12px; }
+        .dashboard-welcome p { color: #E9D8C3; max-width: 650px; line-height: 1.8; }
+        .dashboard-panel { display: flex; align-items: flex-start; gap: 18px; margin-top: 28px; padding: 28px; background: white; border: 1px solid #E9D8C3; border-radius: 14px; box-shadow: 0 5px 20px rgba(43,26,18,.06); }
+        .dashboard-panel-icon { width: 52px; height: 52px; flex: 0 0 52px; display: grid; place-items: center; border-radius: 12px; background: #F5EBDD; color: #8B5E43; font-size: 22px; }
+        .dashboard-panel h2 { color: #35251D; font-size: 20px; margin-bottom: 8px; }
+        .dashboard-panel p { color: #8B796C; font-size: 14px; line-height: 1.8; }
+        .dashboard-status { display: inline-block; margin-top: 14px; padding: 7px 11px; border-radius: 30px; background: #F5EBDD; color: #65402C; font-size: 11px; font-weight: 700; }
+        @media(max-width: 600px) { .role-dashboard { padding: 38px 16px; } .dashboard-welcome { padding: 28px 22px; } .dashboard-panel { padding: 22px; } }
+    </style>
+    <script>
+        const loggedIn = sessionStorage.getItem("cafeCampusLoggedIn") === "true";
+        const currentRole = sessionStorage.getItem("cafeCampusRole");
+        if (!loggedIn || currentRole !== "cook") {
+            window.location.replace(loggedIn && currentRole === "customer" ? "index.html" : "login.html");
+        }
+    </script>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar container">
+            <a href="cook-dashboard.html" class="logo">
+                <span class="logo-icon"><i class="fa-solid fa-mug-hot"></i></span>
+                <span>Café<span class="logo-highlight">Campus</span><small>UNIVERSITY CAFETERIA</small></span>
+            </a>
+            <div class="nav-actions">
+                <span style="color:#E9D8C3;font-size:13px;margin-right:12px;">Cook Portal</span>
+                <a href="login.html" class="login-btn logout-btn">Logout <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="role-dashboard">
+        <section class="dashboard-welcome">
+            <span class="dashboard-tag">COOK WORKSPACE</span>
+            <h1>Welcome to the Kitchen Workspace</h1>
+            <p>This portal is intended for the kitchen team to review food orders, organize preparation, and keep the cafeteria service moving.</p>
+        </section>
+
+        <section class="dashboard-panel">
+            <div class="dashboard-panel-icon"><i class="fa-solid fa-kitchen-set"></i></div>
+            <div>
+                <h2>Kitchen Order Queue</h2>
+                <p>The cook login and role-specific access are connected. The next step is to build the kitchen order queue, preparation status, and completed-order controls.</p>
+                <span class="dashboard-status">Dashboard foundation – order management is the next development step</span>
+            </div>
+        </section>
+    </main>
+    <script src="js/main.js"></script>
+</body>
+</html>
